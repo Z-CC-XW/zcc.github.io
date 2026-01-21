@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>数智员工H5长图</title>
+    <style>
+        /* 页面基础样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            font-family: "Microsoft Yahei", sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* 顶部提示栏 - 强制动画生效 */
+        .top-tip {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 44px;
+            background-color: rgba(0, 26, 51, 0.9);
+            color: #00ccff;
+            text-align: center;
+            line-height: 44px;
+            font-size: 16px;
+            z-index: 999;
+            /* 强制硬件加速，解决手机端动画不生效 */
+            transform: translateZ(0);
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        /* 长图容器 - 核心滑动区域 */
+        .img-scroll-container {
+            width: 100%;
+            height: 100vh;
+            overflow-y: auto;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            padding-top: 44px;
+            padding-bottom: 60px;
+        }
+
+        /* 图片链接样式 - 适配手机触摸动画 */
+        .h5-link {
+            display: block;
+            width: 100%;
+            position: relative;
+            /* 强制硬件加速 */
+            transform: translateZ(0);
+            /* 加载动画强制生效 */
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        /* 长图自适应 */
+        .long-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            /* 过渡动画加长，适配手机触摸 */
+            transition: all 0.4s cubic-bezier(0.39, 0.575, 0.565, 1);
+            /* 强制硬件加速 */
+            transform: translateZ(0);
+        }
+
+        /* 1. 手机端触摸动画（替代hover）：触摸时放大+发光 */
+        .h5-link:focus .long-img,
+        .h5-link:hover .long-img,
+        .h5-link:active .long-img {
+            transform: scale(1.02);
+            box-shadow: 0 0 20px rgba(0, 204, 255, 0.5);
+            opacity: 0.98;
+        }
+
+        /* 2. 点击释放后恢复（优化触摸体验） */
+        .h5-link:not(:active) .long-img {
+            transition: all 0.3s ease;
+        }
+
+        /* 底部提示 */
+        .bottom-tip {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50px;
+            background-color: rgba(0, 26, 51, 0.9);
+            color: #fff;
+            text-align: center;
+            line-height: 50px;
+            font-size: 14px;
+            z-index: 999;
+            transform: translateZ(0);
+            animation: fadeIn 1s ease 0.3s forwards;
+        }
+
+        /* 动画定义 - 增加兼容性前缀 */
+        @-webkit-keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @-webkit-keyframes fadeInUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(20px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(20px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        /* 隐藏滚动条 */
+        .img-scroll-container::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部提示 -->
+    <div class="top-tip">首批爆款数智员工「随工穿越」</div>
+
+    <!-- 可滑动的长图区域 -->
+    <div class="img-scroll-container">
+        <!-- 增加tabindex，让手机端能触发focus事件 -->
+        <a href="https://www.baidu.com" class="h5-link" target="_blank" tabindex="0">
+            <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/5ad0c5505c824b45b3a9c5f948b2ed22.jpg~tplv-a9rns2rl98-image.png?lk3s=8e244e95&rcl=2026012108110079C6FC9FF5762C183D70&rrcfp=dafada99&x-expires=2085178260&x-signature=L9CKxyh5xkI%2B7rL%2BXqfmSwaWeYo%3D" 
+                 alt="数智员工长图" 
+                 class="long-img">
+        </a>
+    </div>
+
+    <!-- 底部提示 -->
+    <div class="bottom-tip">👇 滑动浏览完整内容 | 点击图片跳转详情</div>
+</body>
+</html>
